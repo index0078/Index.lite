@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Index</title>
+<style>
+body {
+  margin: 0;
+  font-family: "Poppins", Arial, sans-serif;
+  background: #f0f4ff;
+  font-size: 18px; /* tamanho base confortável */
+  line-height: 1.6;
+  color: #222;
+}
+
+/* LOGIN */
+.auth-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: #0095f6;
+  color: white;
+  text-align: center;
+}
+.auth-page h1 {
+  font-size: 2.4rem;
+  margin-bottom: 25px;
+}
+.auth-page input {
+  margin: 10px;
+  padding: 14px;
+  width: 280px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+}
+.auth-page button {
+  margin: 8px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: white;
+  color: #0095f6;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+/* HOME */
+.home-page, .perfil-page, .chat-page {
+  display: none;
+  flex-direction: column;
+  height: 100vh;
+}
+
+header {
+  background: white;
+  text-align: center;
+  padding: 14px;
+  font-weight: bold;
+  font-size: 1.8rem;
+  border-bottom: 1px solid #ccc;
+}
+
+.feed {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.bottom-nav {
+  display: flex;
+  justify-content: space-around;
+  padding: 14px 0;
+  background: white;
+  border-top: 1px solid #ccc;
+}
+
+.bottom-nav button {
+  font-size: 32px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+/* POST */
+.post {
+  background: white;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  font-size: 1.05rem;
+}
+.post-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+}
+.post-user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.post-user-info img {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #0095f6;
+}
+.post-user-info strong {
+  font-size: 1.2rem;
+  color: #222;
+  font-weight: 600;
+}
+.acoes {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+.acoes button {
+  border: none;
+  border-radius: 18px;
+  padding: 9px 16px;
+  cursor: pointer;
+  transition: 0.2s;
+  font-weight: bold;
+  font-size: 1rem;
+}
+.like-btn { background: #ff8080; color: white; }
+.delete-btn { background: #eee; }
+
+.comment-section {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 1rem;
+}
+.comment-section div {
+  background: #cce7ff;
+  padding: 8px 12px;
+  border-radius: 12px;
+  color: #003366;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.comment-section span {
+  cursor: pointer;
+  color: red;
+  font-weight: bold;
+}
+.comment-section input {
+  padding: 10px;
+  border-radius: 18px;
+  border: 1px solid #ccc;
+  width: 80%;
+  font-size: 1rem;
+}
+.comment-section button {
+  padding: 10px 12px;
+  border: none;
+  border-radius: 18px;
+  background: #0095f6;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+/* PERFIL */
+.perfil-page {
+  background: #e6f2ff;
+  position: relative;
+}
+.voltar-btn {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #0095f6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+.perfil-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 60px;
+  background: #cce7ff;
+  border-radius: 14px;
+  padding: 22px;
+  width: 90%;
+  margin: auto;
+  text-align: center;
+}
+.perfil-container img {
+  width: 115px;
+  height: 115px;
+  border-radius: 50%;
+  border: 3px solid #0095f6;
+  object-fit: cover;
+  cursor: pointer;
+}
+.perfil-nome {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #333;
+  margin-top: 12px;
+}
+.perfil-bio {
+  color: #444;
+  margin: 10px 0;
+  font-size: 1.05rem;
+}
+.perfil-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+.perfil-buttons button {
+  background: #0095f6;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+}
+.seguidores {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  margin-top: 12px;
+  font-size: 1rem;
+}
+.perfil-container input,
+.perfil-container textarea {
+  display: none;
+  width: 80%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #0095f6;
+  background: #f0f8ff;
+  margin-top: 8px;
+  font-size: 1rem;
+}
+
+/* PESQUISA */
+.home-search {
+  display: flex;
+  margin: 12px;
+  gap: 8px;
+}
+.home-search input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  font-size: 1rem;
+}
+.home-search button {
+  background: #0095f6;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+/* CHAT */
+.chat-page {
+  background: #cce7ff;
+  flex-direction: column;
+  padding: 12px;
+}
+.amigos-list {
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 1.1rem;
+}
+.amigo-item {
+  padding: 10px 14px;
+  background: #0095f6;
+  color: white;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+.chat-box-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  border: 1px solid #0095f6;
+  border-radius: 12px;
+  padding: 12px;
+  background: #e6f2ff;
+  margin-bottom: 12px;
+}
+.chat-msg {
+  padding: 10px 14px;
+  border-radius: 14px;
+  margin-bottom: 8px;
+  max-width: 75%;
+  word-wrap: break-word;
+  font-size: 1rem;
+}
+.chat-msg.me { background: #0095f6; color: white; align-self: flex-end; }
+.chat-msg.other { background: #fff; color: #222; align-self: flex-start; }
+.chat-input {
+  display: flex;
+  gap: 6px;
+}
+.chat-input input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid #0095f6;
+  font-size: 1rem;
+}
+.chat-input button {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: none;
+  background: #0095f6;
+  color: white;
+  cursor: pointer;
+  font-size: 1.3rem;
+}
+
+/* EMOJI */
+#emojiPicker {
+  display: none;
+  flex-wrap: wrap;
+  background: #fff;
+  padding: 10px;
+  border-radius: 12px;
+  gap: 8px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+.emoji-item {
+  cursor: pointer;
+  font-size: 24px;
+}
+</style>
+</head>
+<body>
+<!-- Seu HTML original permanece o mesmo (login, home, perfil e chat) -->
+<!-- Basta colar o restante do seu código aqui -->
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Index</title>
+<style>
+body { margin:0; font-family: Arial,sans-serif; background:#f0f4ff; }
+/* LOGIN */
+.auth-page { display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh; background:#0095f6; color:white; }
+.auth-page input { margin:5px; padding:10px; width:250px; border:none; border-radius:6px; }
+.auth-page button { margin:5px; padding:10px 20px; border:none; border-radius:6px; cursor:pointer; background:white; color:#0095f6; font-weight:bold; }
+/* HOME */
+.home-page, .perfil-page, .chat-page { display:none; flex-direction:column; height:100vh; }
+header { background:white; text-align:center; padding:10px; font-weight:bold; font-size:22px; border-bottom:1px solid #ccc; }
+.feed { flex:1; padding:10px; overflow-y:auto; display:flex; flex-direction:column; gap:15px; }
+.bottom-nav { display:flex; justify-content:space-around; padding:10px 0; background:white; border-top:1px solid #ccc; }
+.bottom-nav button { font-size:26px; border:none; background:none; cursor:pointer; }
+/* POST */
+.post { background:white; border-radius:12px; padding:10px; box-shadow:0 2px 6px rgba(0,0,0,0.1); }
+.post-header { display:flex; align-items:center; justify-content:space-between; padding:5px 10px; }
+.post-user-info { display:flex; align-items:center; gap:10px; cursor:pointer; }
+.post-user-info img { width:45px; height:45px; border-radius:50%; object-fit:cover; border:2px solid #0095f6; }
+.post-user-info strong { font-size:15px; color:#222; font-weight:600; }
+.acoes { display:flex; gap:10px; margin-top:8px; }
+.acoes button { border:none; border-radius:18px; padding:6px 12px; cursor:pointer; transition:0.2s; font-weight:bold; }
+.like-btn { background:#ff8080; color:white; }
+.delete-btn { background:#eee; }
+.comment-section { margin-top:10px; display:flex; flex-direction:column; gap:6px; }
+.comment-section div { background:#cce7ff; padding:6px 10px; border-radius:12px; color:white; display:flex; justify-content:space-between; align-items:center; }
+.comment-section span { cursor:pointer; color:red; font-weight:bold; }
+.comment-section input { padding:6px; border-radius:18px; border:1px solid #ccc; width:80%; }
+.comment-section button { padding:6px 10px; border:none; border-radius:18px; background:#0095f6; color:white; cursor:pointer; font-weight:bold; }
+/* PERFIL */
+.perfil-page { background:#e6f2ff; position:relative; }
+.voltar-btn { position:absolute; top:10px; left:10px; background:#0095f6; color:white; border:none; border-radius:6px; padding:6px 12px; cursor:pointer; font-weight:bold; }
+.perfil-container { display:flex; flex-direction:column; align-items:center; margin-top:60px; background:#cce7ff; border-radius:12px; padding:20px; width:90%; margin:auto; }
+.perfil-container img { width:100px; height:100px; border-radius:50%; border:3px solid #0095f6; object-fit:cover; cursor:pointer; }
+.perfil-nome { font-size:18px; font-weight:bold; color:#333; margin-top:10px; cursor:pointer; }
+.perfil-bio { color:#444; margin:5px 0; text-align:center; }
+.perfil-buttons { display:flex; gap:10px; margin-top:10px; }
+.perfil-buttons button { background:#0095f6; color:white; border:none; padding:8px 12px; border-radius:10px; cursor:pointer; font-weight:bold; }
+.seguidores { display:flex; justify-content:space-around; width:100%; margin-top:10px; }
+.perfil-container input, .perfil-container textarea { display:none; width:80%; padding:8px; border-radius:8px; border:1px solid #0095f6; background:#f0f8ff; margin-top:8px; }
+/* PESQUISA */
+.home-search { display:flex; margin:10px; gap:5px; }
+.home-search input { flex:1; padding:8px; border:1px solid #ccc; border-radius:20px; }
+.home-search button { background:#0095f6; color:white; border:none; border-radius:20px; padding:8px 12px; cursor:pointer; }
+/* CHAT */
+.chat-page { background:#cce7ff; flex-direction:column; padding:10px; }
+.amigos-list { margin-bottom:10px; display:flex; flex-direction:column; gap:6px; }
+.amigo-item { padding:8px 12px; background:#0095f6; color:white; border-radius:12px; cursor:pointer; }
+.chat-box-container { flex:1; display:flex; flex-direction:column; }
+.chat-messages { flex:1; overflow-y:auto; border:1px solid #0095f6; border-radius:12px; padding:10px; background:#e6f2ff; margin-bottom:10px; }
+.chat-msg { padding:8px 12px; border-radius:12px; margin-bottom:6px; max-width:70%; word-wrap:break-word; }
+.chat-msg.me { background:#0095f6; color:white; align-self:flex-end; }
+.chat-msg.other { background:#fff; color:#222; align-self:flex-start; }
+.chat-input { display:flex; gap:5px; }
+.chat-input input { flex:1; padding:8px; border-radius:12px; border:1px solid #0095f6; }
+.chat-input button { padding:8px 12px; border-radius:12px; border:none; background:#0095f6; color:white; cursor:pointer; }
+/* EMOJI */
+#emojiPicker { display:none; flex-wrap:wrap; background:#fff; padding:10px; border-radius:12px; gap:5px; max-height:100px; overflow-y:auto; }
+.emoji-item { cursor:pointer; font-size:20px; }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="authPage" class="auth-page">
+  <h1>Bem vindo ao Index</h1>
+  <input type="text" id="username" placeholder="Nome de usuário">
+  <input type="password" id="password" placeholder="Senha">
+  <button onclick="login()">Login</button>
+  <button onclick="cadastro()">Cadastrar</button>
+</div>
+
+<!-- HOME -->
+<div id="homePage" class="home-page">
+  <header>Index</header>
+  <div class="home-search">
+    <input type="text" id="buscarUsuario" placeholder="Buscar usuário exato 🔍">
+    <button onclick="pesquisarUsuario()">🔍</button>
+  </div>
+  <div id="resultadosUsuarios"></div>
+  <div class="feed" id="feed"></div>
+  <div class="bottom-nav">
+    <button onclick="irHome()">🏠</button>
+    <button onclick="abrirPostagem()">➕</button>
+    <button onclick="irPerfil()">👤</button>
+    <button onclick="abrirChat()">💬</button>
+  </div>
+  <input type="file" id="inputPost" accept="image/*,video/*" class="hidden" onchange="postarMidia(event)">
+</div>
+
+<!-- PERFIL -->
+<div id="perfilPage" class="perfil-page">
+  <button class="voltar-btn" onclick="irHome()">⬅ Voltar</button>
+  <div class="perfil-container">
+    <img id="fotoPerfil" src="https://via.placeholder.com/100">
+    <input type="file" id="inputFotoPerfil" accept="image/*" class="hidden" onchange="salvarFotoPerfil(event)">
+    <div class="perfil-nome" id="nomePerfil"></div>
+    <div class="perfil-bio" id="bioPerfil"></div>
+    <input type="text" id="editarNome">
+    <textarea id="editarBio"></textarea>
+    <div id="perfilActions" class="perfil-buttons"></div>
+    <div class="seguidores">
+      <div>Seguidores: <span id="numSeguidores">0</span></div>
+      <div>Seguindo: <span id="numSeguindo">0</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- CHAT -->
+<div id="chatPage" class="chat-page">
+  <button class="voltar-btn" onclick="irHome()">⬅ Voltar</button>
+  <div class="amigos-list" id="amigosList"></div>
+  <div class="chat-box-container hidden" id="chatBox">
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-input">
+      <input type="text" id="mensagemInput" placeholder="Digite a mensagem...">
+      <button onclick="enviarMensagem()">Enviar</button>
+      <button onclick="toggleEmoji()">😍</button>
+      <button onclick="gravarAudioChat()">🎤</button>
+    </div>
+    <div id="emojiPicker"></div>
+  </div>
+</div>
+
+<script>
+let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+let posts = JSON.parse(localStorage.getItem("posts")) || [];
+let chats = JSON.parse(localStorage.getItem("chats")) || {};
+let usuarioLogado = null;
+let chatAtual = null;
+
+function salvarDados(){
+  localStorage.setItem("usuarios", JSON.stringify(usuarios));
+  localStorage.setItem("posts", JSON.stringify(posts));
+  localStorage.setItem("chats", JSON.stringify(chats));
+}
+
+/* LOGIN / CADASTRO */
+function cadastro(){
+  const nome=document.getElementById("username").value.trim();
+  const senha=document.getElementById("password").value.trim();
+  if(!nome||!senha){ alert("Preencha todos os campos!"); return; }
+  if(usuarios.find(u=>u.nome===nome)){ alert("Usuário já existe!"); return; }
+  usuarios.push({nome, senha, bio:"", seguidores:[], seguindo:[], foto:"https://via.placeholder.com/100"});
+  salvarDados(); alert("Cadastro feito ✅");
+}
+function login(){
+  const nome=document.getElementById("username").value.trim();
+  const senha=document.getElementById("password").value.trim();
+  const user=usuarios.find(u=>u.nome===nome && u.senha===senha);
+  if(!user){ alert("Usuário ou senha inválidos!"); return; }
+  usuarioLogado=user; abrirHome();
+}
+
+/* NAVEGAÇÃO */
+function abrirHome(){
+  document.getElementById("authPage").style.display="none";
+  document.getElementById("homePage").style.display="flex";
+  document.getElementById("perfilPage").style.display="none";
+  document.getElementById("chatPage").style.display="none";
+  renderFeed();
+}
+function irHome(){ abrirHome(); }
+function irPerfil(){ abrirPerfil(usuarioLogado); }
+
+/* --- PERFEIL --- */
+function abrirPerfil(u){
+  if(!u) return;
+  document.getElementById("homePage").style.display="none";
+  document.getElementById("perfilPage").style.display="flex";
+  document.getElementById("fotoPerfil").src=u.foto;
+  document.getElementById("nomePerfil").innerText=u.nome;
+  document.getElementById("bioPerfil").innerText=u.bio||"Sem biografia";
+  document.getElementById("numSeguidores").innerText=u.seguidores.length;
+  document.getElementById("numSeguindo").innerText=u.seguindo.length;
+  const container=document.getElementById("perfilActions"); container.innerHTML="";
+  if(u.nome===usuarioLogado.nome){
+    const editarBtn=document.createElement("button"); editarBtn.innerText="Editar Perfil"; editarBtn.onclick=editarPerfil;
+    const salvarBtn=document.createElement("button"); salvarBtn.innerText="Salvar Perfil"; salvarBtn.onclick=salvarPerfil;
+    container.appendChild(editarBtn); container.appendChild(salvarBtn);
+  } else {
+    const msgBtn=document.createElement("button"); msgBtn.innerText="Enviar Mensagem"; msgBtn.onclick=()=>abrirChatCom(u.nome);
+    const seguirBtn=document.createElement("button"); seguirBtn.innerText=usuarioLogado.seguindo.includes(u.nome)?"Seguindo":"Seguir";
+    seguirBtn.style.background=usuarioLogado.seguindo.includes(u.nome)?"#aaa":"#0095f6";
+    seguirBtn.onclick=()=>toggleSeguirPerfil(u,seguirBtn);
+    container.appendChild(msgBtn); container.appendChild(seguirBtn);
+  }
+}
+function editarPerfil(){
+  document.getElementById("editarNome").style.display="block";
+  document.getElementById("editarBio").style.display="block";
+  document.getElementById("editarNome").value=usuarioLogado.nome;
+  document.getElementById("editarBio").value=usuarioLogado.bio;
+}
+function salvarPerfil(){
+  usuarioLogado.nome=document.getElementById("editarNome").value.trim();
+  usuarioLogado.bio=document.getElementById("editarBio").value.trim();
+  document.getElementById("editarNome").style.display="none";
+  document.getElementById("editarBio").style.display="none";
+  salvarDados(); abrirPerfil(usuarioLogado);
+}
+
+/* --- FOTO PERFIL --- */
+document.getElementById("fotoPerfil").onclick=()=>document.getElementById("inputFotoPerfil").click();
+function salvarFotoPerfil(event){
+  const arquivo=event.target.files[0]; if(!arquivo) return;
+  const url=URL.createObjectURL(arquivo); usuarioLogado.foto=url; salvarDados();
+  document.getElementById("fotoPerfil").src=url;
+  alert("Foto atualizada ✅");
+}
+
+/* --- PESQUISA --- */
+function pesquisarUsuario(){
+  const termo=document.getElementById("buscarUsuario").value.trim();
+  const container=document.getElementById("resultadosUsuarios"); container.innerHTML="";
+  const user=usuarios.find(u=>u.nome===termo && u.nome!==usuarioLogado.nome);
+  if(user){
+    const item=document.createElement("div"); item.className="user-item";
+    const seguirBtn=document.createElement("button"); 
+    seguirBtn.innerText=usuarioLogado.seguindo.includes(user.nome)?"Seguindo":"Seguir";
+    seguirBtn.style.background=usuarioLogado.seguindo.includes(user.nome)?"#aaa":"#0095f6";
+    seguirBtn.onclick=()=>toggleSeguirPerfil(user,seguirBtn);
+    const nomeSpan=document.createElement("span"); nomeSpan.innerText=user.nome; nomeSpan.style.cursor="pointer"; nomeSpan.onclick=()=>abrirPerfil(user);
+    item.appendChild(nomeSpan); item.appendChild(seguirBtn);
+    container.appendChild(item);
+  }
+}
+function toggleSeguirPerfil(u,btn){
+  const idx=usuarioLogado.seguindo.indexOf(u.nome);
+  if(idx===-1){ usuarioLogado.seguindo.push(u.nome); u.seguidores.push(usuarioLogado.nome); btn.innerText="Seguindo"; btn.style.background="#aaa"; }
+  else{ usuarioLogado.seguindo.splice(idx,1); u.seguidores=u.seguidores.filter(x=>x!==usuarioLogado.nome); btn.innerText="Seguir"; btn.style.background="#0095f6"; }
+  salvarDados();
+}
+
+/* --- POSTS --- */
+function abrirPostagem(){ document.getElementById("inputPost").click(); }
+function postarMidia(event){
+  const arquivo=event.target.files[0]; if(!arquivo) return;
+  const url=URL.createObjectURL(arquivo); const tipo=arquivo.type.startsWith("video")?"video":"image";
+  posts.push({usuario:usuarioLogado.nome,foto:usuarioLogado.foto,tipo,url,likes:0,comentarios:[]});
+  salvarDados(); renderFeed();
+}
+function renderFeed(){
+  const feed=document.getElementById("feed"); feed.innerHTML="";
+  posts.slice().reverse().forEach((p,i)=>{
+    const post=document.createElement("div"); post.className="post";
+    const media=p.tipo==="video"?`<video src="${p.url}" controls width="100%"></video>`:`<img src="${p.url}" width="100%">`;
+    const comentarios=p.comentarios.map((c,idx)=>`<div><strong>${c.user}</strong>: ${c.text} <span onclick="excluirComentario(${posts.length-1-i},${idx})">✖</span></div>`).join("");
+    post.innerHTML=`<div class="post-header"><div class="post-user-info" onclick="abrirPerfil(usuarios.find(u=>u.nome='${p.usuario}'))"><img src="${p.foto}"><strong>${p.usuario}</strong></div></div>${media}<div class="acoes"><button class="like-btn" onclick="curtir(${posts.length-1-i})">❤️ ${p.likes}</button><button class="delete-btn" onclick="excluirPost(${posts.length-1-i})">🗑 Excluir</button></div><div class="comment-section">${comentarios}<div style="display:flex;gap:5px;"><input type="text" id="coment${i}" placeholder="Comentário..."><button onclick="comentar(${posts.length-1-i})">Enviar</button></div></div>`;
+    feed.appendChild(post);
+  });
+}
+function curtir(i){ posts[i].likes++; salvarDados(); renderFeed(); }
+function comentar(i){ const input=document.getElementById("coment"+(posts.length-1-i)); const texto=input.value.trim(); if(!texto) return; posts[i].comentarios.push({user:usuarioLogado.nome,text:texto}); salvarDados(); renderFeed(); }
+function excluirComentario(i,j){ posts[i].comentarios.splice(j,1); salvarDados(); renderFeed(); }
+function excluirPost(i){ posts.splice(i,1); salvarDados(); renderFeed(); }
+
+/* --- CHAT --- */
+function abrirChat(){ document.getElementById("homePage").style.display="none"; document.getElementById("perfilPage").style.display="none"; document.getElementById("chatPage").style.display="flex"; renderAmigos(); }
+function renderAmigos(){ const list=document.getElementById("amigosList"); list.innerHTML=""; usuarioLogado.seguindo.forEach(nome=>{ const div=document.createElement("div"); div.className="amigo-item"; div.innerText=nome; div.onclick=()=>abrirChatCom(nome); list.appendChild(div); }); }
+function abrirChatCom(nome){ document.getElementById("chatBox").classList.remove("hidden"); chatAtual=nome; renderMensagens(); }
+function renderMensagens(){ const chatKey=[usuarioLogado.nome,chatAtual].sort().join("_"); if(!chats[chatKey]) chats[chatKey]=[]; const msgDiv=document.getElementById("chatMessages"); msgDiv.innerHTML=""; chats[chatKey].forEach(m=>{ const div=document.createElement("div"); div.className="chat-msg "+(m.user===usuarioLogado.nome?"me":"other"); div.innerText=m.text; msgDiv.appendChild(div); }); msgDiv.scrollTop=msgDiv.scrollHeight; }
+function enviarMensagem(){ const texto=document.getElementById("mensagemInput").value.trim(); if(!texto) return; const chatKey=[usuarioLogado.nome,chatAtual].sort().join("_"); if(!chats[chatKey]) chats[chatKey]=[]; chats[chatKey].push({user:usuarioLogado.nome,text:texto}); salvarDados(); document.getElementById("mensagemInput").value=""; renderMensagens(); }
+function toggleEmoji(){ const picker=document.getElementById("emojiPicker"); picker.style.display=picker.style.display==="flex"?"none":"flex"; if(picker.innerHTML===""){ ["😀","😍","😂","😭","😎","😡","👍"].forEach(e=>{ const span=document.createElement("span"); span.className="emoji-item"; span.innerText=e; span.onclick=()=>{ document.getElementById("mensagemInput").value+=e; }; picker.appendChild(span); }); } }
+function gravarAudioChat(){ alert("Função de áudio ainda não implementada 😅"); }
+</script>
+
+</body>
+</html>
